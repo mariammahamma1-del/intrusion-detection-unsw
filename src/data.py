@@ -16,7 +16,6 @@ def load_data():
     test = test.drop(columns=["id"], errors="ignore")
     return train, test
 
-from sklearn.model_selection import train_test_split
 def split_xy(df):
     """Return features X, binary target y and attack categories."""
     X = df.drop(columns=[TARGET, ATTACK_CAT])
