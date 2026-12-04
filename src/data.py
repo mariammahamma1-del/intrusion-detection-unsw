@@ -12,8 +12,8 @@ def load_data():
     """Load the official UNSW-NB15 training and testing sets."""
     train = pd.read_csv(DATA_DIR / "UNSW_NB15_training-set.csv")
     test = pd.read_csv(DATA_DIR / "UNSW_NB15_testing-set.csv")
-    train = train.drop(columns=["id"], errors="ignore")
-    test = test.drop(columns=["id"], errors="ignore")
+    train = train.drop(columns=["id"], errors="ignore").drop_duplicates().reset_index(drop=True)
+    test = test.drop(columns=["id"], errors="ignore").drop_duplicates().reset_index(drop=True)
     return train, test
 
 def split_xy(df):
